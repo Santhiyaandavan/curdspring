@@ -80,6 +80,17 @@ export default function Login() {
             <button type="submit" className="btn btn-primary w-100" disabled={loading}>
               {loading ? "Signing in..." : "Login"}
             </button>
+
+            <p className="text-center mt-3 mb-0">
+              Don't have an account?{" "}
+              <button
+                type="button"
+                className="btn btn-link p-0 align-baseline"
+                onClick={() => navigate("/register")}
+              >
+                Register
+              </button>
+            </p>
           </form>
         </div>
       </div>

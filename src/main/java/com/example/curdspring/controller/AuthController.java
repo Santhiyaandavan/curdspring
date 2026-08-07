@@ -7,9 +7,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.curdspring.dto.ApiResponse;
 import com.example.curdspring.dto.LoginRequest;
-import com.example.curdspring.dto.LoginResponse;
-import com.example.curdspring.service.UserService;
+import com.example.curdspring.dto.RegisterRequest;
+import com.example.curdspring.service.EmployeeService;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
@@ -17,11 +18,16 @@ import com.example.curdspring.service.UserService;
 public class AuthController {
 
 	@Autowired
-	private UserService userService;
+	private EmployeeService employeeService;
+
+	@PostMapping("/register")
+	public ApiResponse register(@RequestBody RegisterRequest request) {
+		return employeeService.register(request);
+	}
 
 	@PostMapping("/login")
-	public LoginResponse login(@RequestBody LoginRequest request) {
-		return userService.login(request);
+	public ApiResponse login(@RequestBody LoginRequest request) {
+		return employeeService.login(request);
 	}
 
 }

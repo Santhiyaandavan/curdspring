@@ -1,14 +1,14 @@
 package com.example.curdspring.dto;
 
-public class LoginResponse {
+public class ApiResponse {
 
 	private boolean status;
 	private String message;
 
-	public LoginResponse() {
+	public ApiResponse() {
 	}
 
-	public LoginResponse(boolean status, String message) {
+	public ApiResponse(boolean status, String message) {
 		this.status = status;
 		this.message = message;
 	}
