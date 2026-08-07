@@ -14,7 +14,7 @@ import com.example.curdspring.entity.Product;
 import com.example.curdspring.service.ProductService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(originPatterns = "http://localhost:*")
 @RequestMapping("/products")
 public class Productcontroller {
 	
