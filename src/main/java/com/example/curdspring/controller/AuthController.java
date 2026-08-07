@@ -13,7 +13,7 @@ import com.example.curdspring.dto.RegisterRequest;
 import com.example.curdspring.service.EmployeeService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(originPatterns = "http://localhost:*")
 @RequestMapping("/api/auth")
 public class AuthController {
 
