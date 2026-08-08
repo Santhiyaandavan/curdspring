@@ -46,10 +46,12 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 		if (request.getUsername() != null && !request.getUsername().equals(employee.getUsername())) {
 			return new ApiResponse(false, "Username cannot be changed");
 		}
-		if (employeeRepository.existsByEmailAndIdNot(request.getEmail(), id)) {
+		if (isChanged(request.getEmail(), employee.getEmail())
+				&& employeeRepository.existsByEmailAndIdNot(request.getEmail(), id)) {
 			return new ApiResponse(false, "Email already exists");
 		}
-		if (employeeRepository.existsByMobileNumberAndIdNot(request.getMobileNumber(), id)) {
+		if (isChanged(request.getMobileNumber(), employee.getMobileNumber())
+				&& employeeRepository.existsByMobileNumberAndIdNot(request.getMobileNumber(), id)) {
 			return new ApiResponse(false, "Mobile number already exists");
 		}
 
@@ -78,7 +80,7 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 		if (keyword == null || keyword.trim().isEmpty()) {
 			return getAllEmployees();
 		}
-		return toDtoList(employeeRepository.searchByKeyword(keyword.trim()));
+		return toDtoList(employeeRepository.searchByKeyword(escapeLikeKeyword(keyword.trim())));
 	}
 
 	@Override
@@ -110,6 +112,16 @@ public class EmployeeManagementServiceImpl implements EmployeeManagementService 
 
 	private boolean isBlank(String value) {
 		return value == null || value.trim().isEmpty();
+	}
+
+	/** A value only has to be unique when the caller is actually changing it. */
+	private boolean isChanged(String newValue, String currentValue) {
+		return !newValue.equals(currentValue);
+	}
+
+	/** Treats %, _ and \ typed by the user as literals instead of LIKE wildcards. */
+	private String escapeLikeKeyword(String keyword) {
+		return keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
 	}
 
 	private List<EmployeeDto> toDtoList(List<Employee> employees) {

@@ -26,10 +26,14 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
 	boolean existsByUsernameAndIdNot(String username, Long id);
 
-	@Query("SELECT e FROM Employee e WHERE LOWER(e.fullName) LIKE LOWER(CONCAT('%', :keyword, '%')) "
-			+ "OR LOWER(e.email) LIKE LOWER(CONCAT('%', :keyword, '%')) "
-			+ "OR LOWER(e.username) LIKE LOWER(CONCAT('%', :keyword, '%')) "
-			+ "OR LOWER(e.department) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+	/**
+	 * The keyword must already have its LIKE metacharacters escaped with a
+	 * backslash; see EmployeeManagementServiceImpl#escapeLikeKeyword.
+	 */
+	@Query("SELECT e FROM Employee e WHERE LOWER(e.fullName) LIKE LOWER(CONCAT('%', :keyword, '%')) ESCAPE '\\' "
+			+ "OR LOWER(e.email) LIKE LOWER(CONCAT('%', :keyword, '%')) ESCAPE '\\' "
+			+ "OR LOWER(e.username) LIKE LOWER(CONCAT('%', :keyword, '%')) ESCAPE '\\' "
+			+ "OR LOWER(e.department) LIKE LOWER(CONCAT('%', :keyword, '%')) ESCAPE '\\'")
 	List<Employee> searchByKeyword(@Param("keyword") String keyword);
 
 }
